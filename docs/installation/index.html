@@ -1124,23 +1124,21 @@
 <h2 id="install-from-source">Install from source<a aria-label="Permanent link" class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
 <p>Prerequisites: Git and <code>uv</code>.</p>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-marktripy
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-marktripy
 </code></pre></div>
-</li>
-<li>
-<p>Create the environment and install the package in editable mode with its development tools:</p>
+<ol>
+<li>Create the environment and install the package in editable mode with its development tools:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--dev
 </code></pre></div>
-</li>
-<li>
-<p>Run the tests to confirm the checkout works:</p>
+<ol>
+<li>Run the tests to confirm the checkout works:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q
 </code></pre></div>
-</li>
-</ol>
 <p>The <code>dev</code> dependency group adds <code>pytest</code>, <code>pytest-benchmark</code>, <code>pytest-cov</code>, <code>hypothesis</code>, <code>mypy</code>, <code>ruff</code>, <code>black</code>, <code>twine</code> and <code>hatch</code>. See <a href="../contributing/">Contributing</a> for the test and build commands.</p>
 <h2 id="turn-on-logging">Turn on logging<a aria-label="Permanent link" class="headerlink" href="#turn-on-logging" title="Permanent link">&para;</a></h2>
 <p>Every module logs through <code>loguru</code>, but <code>marktripy/__init__.py</code> calls <code>logger.disable("marktripy")</code>, so nothing is printed by default. To see the debug messages while you work:</p>

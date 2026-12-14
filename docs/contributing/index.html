@@ -1184,21 +1184,23 @@
 <h2 id="build-the-documentation">Build the documentation<a aria-label="Permanent link" class="headerlink" href="#build-the-documentation" title="Permanent link">&para;</a></h2>
 <p>The documentation sources are the Markdown files in <code>src_docs/md/</code>. ProperDocs reads <code>src_docs/mkdocs.yml</code> and builds the site into <code>docs/</code> with fly-january 0.4.0 or later (remote theme assets). This unofficial site uses <code>extra.fly.chrome: none</code>. GitHub Pages serves the result at <a href="https://vexy.dev/vexy-marktripy/">https://vexy.dev/vexy-marktripy/</a>.</p>
 <ol>
-<li>Edit or add pages in <code>src_docs/md/</code>. Add new pages to <code>src_docs/md/.nav.yml</code>.</li>
+<li>
+<p>Edit or add pages in <code>src_docs/md/</code>. Add new pages to <code>src_docs/md/.nav.yml</code>.</p>
+</li>
 <li>
 <p>Preview the site while you edit:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>src_docs/build.sh<span class="w"> </span>serve
 </code></pre></div>
 <p>The preview runs at <code>http://127.0.0.1:8000</code>.</p>
-</li>
-<li>
-<p>Run the strict build. Any build warning causes it to fail.</p>
+<ol>
+<li>Run the strict build. Any build warning causes it to fail.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./build.sh<span class="w"> </span>docs
 </code></pre></div>
-</li>
-<li>
-<p>Commit both <code>src_docs/</code> and the regenerated <code>docs/</code>.</p>
-</li>
+<ol>
+<li>Commit both <code>src_docs/</code> and the regenerated <code>docs/</code>.</li>
 </ol>
 <p>On every push to <code>master</code> that touches <code>src_docs/</code>, the <code>Docs</code> workflow (<code>.github/workflows/docs.yml</code>) rebuilds <code>docs/</code> and commits the result.</p>
 <h2 id="release">Release<a aria-label="Permanent link" class="headerlink" href="#release" title="Permanent link">&para;</a></h2>

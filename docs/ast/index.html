@@ -1287,8 +1287,8 @@
 <p>Extensions add two more node types, <code>strikethrough</code> and <code>keyboard_key</code>, and the task-list attributes <code>task</code> and <code>checked</code> on <code>list_item</code> nodes. See <a href="../extensions/">Extensions</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Typed fields and <code>attrs</code> are separate</p>
-<p><code>Link.href</code> and <code>attrs["href"]</code> start out equal, but changing one does not update the other. <code>HTMLRenderer.render_link</code> reads <code>node.href</code>; <code>MarkdownRenderer.render_link</code> also reads <code>node.href</code>. Change the field, not the attribute.</p>
 </div>
+<p><code>Link.href</code> and <code>attrs["href"]</code> start out equal, but changing one does not update the other. <code>HTMLRenderer.render_link</code> reads <code>node.href</code>; <code>MarkdownRenderer.render_link</code> also reads <code>node.href</code>. Change the field, not the attribute.</p>
 <h2 id="build-a-tree-by-hand">Build a tree by hand<a aria-label="Permanent link" class="headerlink" href="#build-a-tree-by-hand" title="Permanent link">&para;</a></h2>
 <p>You do not need a parser to create a document:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">marktripy.core.ast</span><span class="w"> </span><span class="kn">import</span> <span class="n">CodeBlock</span><span class="p">,</span> <span class="n">Document</span><span class="p">,</span> <span class="n">Heading</span><span class="p">,</span> <span class="n">Paragraph</span><span class="p">,</span> <span class="n">Strong</span><span class="p">,</span> <span class="n">Text</span>
