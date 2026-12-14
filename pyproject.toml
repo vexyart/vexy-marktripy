@@ -8,27 +8,25 @@ dynamic = ["version"]
 description = "A Python package for converting Markdown to AST and back to Markdown"
 readme = "README.md"
 requires-python = ">=3.12"
-license = {text = "MIT"}
-authors = [
-    { name = "Adam Twardoch", email = "adam+github@twardoch.com" }
-]
+license = { text = "MIT" }
+authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 keywords = ["markdown", "ast", "parser", "converter", "commonmark"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.12",
-    "Topic :: Text Processing :: Markup",
-    "Topic :: Software Development :: Libraries :: Python Modules",
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Text Processing :: Markup",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "fire>=0.7.0",
-    "loguru>=0.7.3",
-    "markdown-it-py[linkify,plugins]>=3.0.0",
-    "mistletoe>=1.4.0",
-    "rich>=14.1.0",
+  "fire>=0.7.0",
+  "loguru>=0.7.3",
+  "markdown-it-py[linkify,plugins]>=3.0.0",
+  "mistletoe>=1.4.0",
+  "rich>=14.1.0",
 ]
 
 [project.urls]
@@ -39,15 +37,15 @@ Issues = "https://github.com/vexyart/vexy-marktripy/issues"
 
 [dependency-groups]
 dev = [
-    "black>=25.1.0",
-    "hypothesis>=6.136.6",
-    "mypy>=1.14.1",
-    "pytest>=8.4.1",
-    "pytest-benchmark>=5.1.0",
-    "pytest-cov>=6.2.1",
-    "ruff>=0.12.5",
-    "twine>=6.0.2",
-    "hatch>=1.15.0",
+  "black>=25.1.0",
+  "hypothesis>=6.136.6",
+  "mypy>=1.14.1",
+  "pytest>=8.4.1",
+  "pytest-benchmark>=5.1.0",
+  "pytest-cov>=6.2.1",
+  "ruff>=0.12.5",
+  "twine>=6.0.2",
+  "hatch>=1.15.0",
 ]
 
 [tool.hatch.version]
@@ -57,20 +55,17 @@ source = "vcs"
 version-file = "src/marktripy/_version.py"
 
 [tool.hatch.build.targets.sdist]
-include = [
-    "/src/marktripy",
-    "/tests",
-]
+include = ["/src/marktripy", "/tests"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/marktripy"]
 
 [tool.hatch.envs.default]
 dependencies = [
-    "pytest>=8.4.1",
-    "pytest-benchmark>=5.1.0",
-    "pytest-cov>=6.2.1",
-    "hypothesis>=6.136.6",
+  "pytest>=8.4.1",
+  "pytest-benchmark>=5.1.0",
+  "pytest-cov>=6.2.1",
+  "hypothesis>=6.136.6",
 ]
 
 [tool.hatch.envs.test]
@@ -83,21 +78,16 @@ benchmark = "pytest -k benchmark {args}"
 no-benchmark = "pytest -k 'not benchmark' {args}"
 
 [tool.hatch.envs.hatch-test]
-extra-dependencies = [
-    "pytest-benchmark>=5.1.0",
-    "hypothesis>=6.136.6",
-]
+extra-dependencies = ["pytest-benchmark>=5.1.0", "hypothesis>=6.136.6"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = [
-    "--verbose",
-]
+addopts = ["--verbose"]
 markers = [
-    "benchmark: marks tests as benchmark tests (deselect with '-k not benchmark')",
+  "benchmark: marks tests as benchmark tests (deselect with '-k not benchmark')",
 ]
 
 [tool.black]
@@ -112,37 +102,41 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = [
-    "E",    # pycodestyle errors
-    "W",    # pycodestyle warnings
-    "F",    # pyflakes
-    "I",    # isort
-    "N",    # pep8-naming
-    "UP",   # pyupgrade
-    "B",    # flake8-bugbear
-    "C4",   # flake8-comprehensions
-    "DTZ",  # flake8-datetimez
-    "T20",  # flake8-print
-    "RET",  # flake8-return
-    "SIM",  # flake8-simplify
-    "PTH",  # flake8-use-pathlib
-    "ARG",  # flake8-unused-arguments
-    "ERA",  # eradicate
-    "PD",   # pandas-vet
-    "PGH",  # pygrep-hooks
-    "PL",   # pylint
-    "TRY",  # tryceratops
-    "NPY",  # numpy
-    "RUF",  # ruff-specific rules
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "N",   # pep8-naming
+  "UP",  # pyupgrade
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "DTZ", # flake8-datetimez
+  "T20", # flake8-print
+  "RET", # flake8-return
+  "SIM", # flake8-simplify
+  "PTH", # flake8-use-pathlib
+  "ARG", # flake8-unused-arguments
+  "ERA", # eradicate
+  "PD",  # pandas-vet
+  "PGH", # pygrep-hooks
+  "PL",  # pylint
+  "TRY", # tryceratops
+  "NPY", # numpy
+  "RUF", # ruff-specific rules
 ]
 ignore = [
-    "E501",    # line too long (handled by black)
-    "B008",    # do not perform function calls in argument defaults
-    "PLR0913", # too many arguments to function call
-    "TRY003",  # avoid specifying long messages outside the exception class
+  "E501",    # line too long (handled by black)
+  "B008",    # do not perform function calls in argument defaults
+  "PLR0913", # too many arguments to function call
+  "TRY003",  # avoid specifying long messages outside the exception class
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["T20", "ARG", "PLR2004"]  # Allow print statements and magic values in tests
+"tests/*" = [
+  "T20",
+  "ARG",
+  "PLR2004",
+] # Allow print statements and magic values in tests
 
 [tool.ruff.lint.isort]
 known-first-party = ["marktripy"]
@@ -161,11 +155,7 @@ module = "tests.*"
 disallow_untyped_defs = false
 
 [[tool.mypy.overrides]]
-module = [
-    "fire.*",
-    "mistletoe.*",
-    "markdown_it.*",
-]
+module = ["fire.*", "mistletoe.*", "markdown_it.*"]
 ignore_missing_imports = true
 
 [tool.coverage.run]
@@ -174,17 +164,17 @@ source = ["src"]
 
 [tool.coverage.report]
 exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "if self.debug:",
-    "if settings.DEBUG",
-    "raise AssertionError",
-    "raise NotImplementedError",
-    "if 0:",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:",
-    "class .*\\bProtocol\\):",
-    "@(abc\\.)?abstractmethod",
+  "pragma: no cover",
+  "def __repr__",
+  "if self.debug:",
+  "if settings.DEBUG",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if 0:",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+  "class .*\\bProtocol\\):",
+  "@(abc\\.)?abstractmethod",
 ]
 
 [tool.coverage.html]

@@ -51,12 +51,14 @@ def paragraph_nodes(draw):
     # Add 1-3 inline nodes
     num_children = draw(st.integers(min_value=1, max_value=3))
     for _ in range(num_children):
-        child = draw(st.one_of(
-            text_nodes(),
-            emphasis_nodes(),
-            strong_nodes(),
-            inline_code_nodes(),
-        ))
+        child = draw(
+            st.one_of(
+                text_nodes(),
+                emphasis_nodes(),
+                strong_nodes(),
+                inline_code_nodes(),
+            )
+        )
         para.add_child(child)
     return para
 
@@ -87,12 +89,14 @@ def inline_code_nodes(draw):
 @composite
 def link_nodes(draw):
     """Generate Link nodes."""
-    href = draw(st.one_of(
-        st.just("https://example.com"),
-        st.just("https://github.com"),
-        st.just("mailto:test@example.com"),
-        st.text(min_size=1, max_size=50).map(lambda x: f"https://{x}.com")
-    ))
+    href = draw(
+        st.one_of(
+            st.just("https://example.com"),
+            st.just("https://github.com"),
+            st.just("mailto:test@example.com"),
+            st.text(min_size=1, max_size=50).map(lambda x: f"https://{x}.com"),
+        )
+    )
     link = Link(href=href)
     link.add_child(draw(text_nodes()))
     return link
@@ -103,14 +107,14 @@ def list_nodes(draw):
     """Generate List nodes with items."""
     ordered = draw(st.booleans())
     list_node = List(ordered=ordered)
-    
+
     # Add 1-5 list items
     num_items = draw(st.integers(min_value=1, max_value=5))
     for _ in range(num_items):
         item = ListItem()
         item.add_child(draw(paragraph_nodes()))
         list_node.add_child(item)
-    
+
     return list_node
 
 
@@ -118,17 +122,19 @@ def list_nodes(draw):
 def document_nodes(draw):
     """Generate complete Document nodes."""
     doc = Document()
-    
+
     # Add 1-10 block elements
     num_blocks = draw(st.integers(min_value=1, max_value=10))
     for _ in range(num_blocks):
-        block = draw(st.one_of(
-            heading_nodes(),
-            paragraph_nodes(),
-            list_nodes(),
-        ))
+        block = draw(
+            st.one_of(
+                heading_nodes(),
+                paragraph_nodes(),
+                list_nodes(),
+            )
+        )
         doc.add_child(block)
-    
+
     return doc
 
 
@@ -153,7 +159,7 @@ class TestSlugify:
         assume(text.strip())  # Skip empty strings
         result = slugify(text)
         # Check if text has ASCII alphanumeric characters
-        ascii_text = text.encode('ascii', 'ignore').decode('ascii')
+        ascii_text = text.encode("ascii", "ignore").decode("ascii")
         if any(c.isalnum() for c in ascii_text):
             assert len(result) > 0
 
@@ -168,12 +174,12 @@ class TestSlugify:
         """generate_id should create unique IDs."""
         existing_ids = set()
         generated_ids = []
-        
+
         for text in texts:
             new_id = generate_id(text, existing_ids)
             generated_ids.append(new_id)
             existing_ids.add(new_id)
-        
+
         # All IDs should be unique
         assert len(generated_ids) == len(set(generated_ids))
 
@@ -214,12 +220,12 @@ class TestTransformers:
     def test_normalize_headings_preserves_structure(self, doc):
         """Normalizing headings should preserve document structure."""
         original_count = len(doc.find_all("heading"))
-        
+
         normalized = normalize_headings(doc)
-        
+
         # Same number of headings
         assert len(normalized.find_all("heading")) == original_count
-        
+
         # All headings should have valid levels
         for heading in normalized.find_all("heading"):
             assert 1 <= heading.level <= 6
@@ -228,13 +234,13 @@ class TestTransformers:
     def test_add_heading_ids_all_unique(self, doc):
         """All generated heading IDs should be unique."""
         result = add_heading_ids(doc)
-        
+
         ids = []
         for heading in result.find_all("heading"):
             heading_id = heading.get_attr("id")
             if heading_id:
                 ids.append(heading_id)
-        
+
         # All IDs should be unique
         assert len(ids) == len(set(ids))
 
@@ -245,27 +251,29 @@ class TestTransformers:
         # Render to HTML
         renderer = HTMLRenderer()
         html = renderer.render(doc)
-        
+
         # Basic checks
         assert isinstance(html, str)
         assert len(html) > 0
-        
+
         # Count certain elements
         heading_count = len(doc.find_all("heading"))
         list_count = len(doc.find_all("list"))
-        
+
         # Count paragraphs that aren't in tight lists
         para_count = 0
         for para in doc.find_all("paragraph"):
             # Check if paragraph is inside a tight list
             is_in_tight_list = False
             for list_node in doc.find_all("list"):
-                if list_node.tight and para in [n for item in list_node.children for n in item.walk()]:
+                if list_node.tight and para in [
+                    n for item in list_node.children for n in item.walk()
+                ]:
                     is_in_tight_list = True
                     break
             if not is_in_tight_list:
                 para_count += 1
-        
+
         # HTML should contain appropriate tags
         assert html.count("<h") >= heading_count
         assert html.count("<p") >= para_count
@@ -280,7 +288,7 @@ class TestMarkdownParsing:
         """Parser should handle plain text without errors."""
         parser = MarkdownItParser()
         ast = parser.parse(text)
-        
+
         assert isinstance(ast, Document)
         # Should create at least one node
         assert len(ast.children) >= 1
@@ -289,29 +297,32 @@ class TestMarkdownParsing:
     def test_parse_headings(self, level, text):
         """Parser should correctly parse headings."""
         assume(not text.startswith("#"))  # Avoid nested headings
-        
+
         markdown = "#" * level + " " + text
         parser = MarkdownItParser()
         ast = parser.parse(markdown)
-        
+
         headings = ast.find_all("heading")
         assert len(headings) == 1
         assert headings[0].level == level
 
-    @given(st.lists(
-        st.text(min_size=1, max_size=20).filter(lambda x: '\r' not in x and '\n' not in x),
-        min_size=1, max_size=5
-    ))
+    @given(
+        st.lists(
+            st.text(min_size=1, max_size=20).filter(lambda x: "\r" not in x and "\n" not in x),
+            min_size=1,
+            max_size=5,
+        )
+    )
     def test_parse_lists(self, items):
         """Parser should handle lists correctly."""
         # Create unordered list
         markdown = "\n".join(f"- {item}" for item in items)
         parser = MarkdownItParser()
         ast = parser.parse(markdown)
-        
+
         lists = ast.find_all("list")
         assert len(lists) == 1
         assert not lists[0].ordered
-        
+
         list_items = ast.find_all("list_item")
         assert len(list_items) == len(items)

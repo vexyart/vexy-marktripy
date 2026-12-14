@@ -60,17 +60,17 @@ This is the conclusion.
 # Generate a large document
 LARGE_DOC_SECTIONS = []
 for i in range(50):
-    section = f"""## Section {i+1}
+    section = f"""## Section {i + 1}
 
-This is paragraph {i+1} with some **bold** and *italic* text. Here's a [link](https://example{i}.com).
+This is paragraph {i + 1} with some **bold** and *italic* text. Here's a [link](https://example{i}.com).
 
-### Subsection {i+1}.1
+### Subsection {i + 1}.1
 
-- List item 1 in section {i+1}
-- List item 2 in section {i+1}
-- List item 3 in section {i+1}
+- List item 1 in section {i + 1}
+- List item 2 in section {i + 1}
+- List item 3 in section {i + 1}
 
-### Subsection {i+1}.2
+### Subsection {i + 1}.2
 
 ```python
 def function_{i}():
@@ -209,22 +209,23 @@ class TestEndToEndPerformance:
     @pytest.mark.benchmark(group="end-to-end")
     def test_parse_transform_render_small(self, benchmark):
         """Benchmark complete workflow for a small document."""
+
         def workflow():
             # Parse
             parser = ParserRegistry.create("markdown-it")
             ast = parser.parse(SMALL_DOC)
-            
+
             # Transform
             ast = normalize_headings(ast)
             ast = add_heading_ids(ast)
             ast = generate_toc(ast)
-            
+
             # Render
             renderer = HTMLRenderer()
             html = renderer.render(ast)
-            
+
             return html
-        
+
         result = benchmark(workflow)
         assert result is not None
         assert "<h1" in result  # Should have headings
@@ -233,22 +234,23 @@ class TestEndToEndPerformance:
     @pytest.mark.benchmark(group="end-to-end")
     def test_parse_transform_render_large(self, benchmark):
         """Benchmark complete workflow for a large document."""
+
         def workflow():
             # Parse
             parser = ParserRegistry.create("markdown-it")
             ast = parser.parse(LARGE_DOC)
-            
+
             # Transform
             ast = normalize_headings(ast)
             ast = add_heading_ids(ast)
             ast = generate_toc(ast)
-            
+
             # Render
             renderer = HTMLRenderer()
             html = renderer.render(ast)
-            
+
             return html
-        
+
         result = benchmark(workflow)
         assert result is not None
         assert len(result) > 10000  # Should be a large HTML document

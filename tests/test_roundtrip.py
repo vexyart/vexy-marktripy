@@ -17,13 +17,13 @@ class TestBasicRoundTrip:
     def test_simple_paragraph(self, parser_name):
         """Test round-trip for simple paragraph."""
         original = "This is a simple paragraph."
-        
+
         parser = ParserRegistry.create(parser_name)
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         assert result.strip() == original
 
     @pytest.mark.parametrize("parser_name", ["markdown-it", "mistletoe"])
@@ -34,13 +34,13 @@ class TestBasicRoundTrip:
 ## Heading 2
 
 ### Heading 3"""
-        
+
         parser = ParserRegistry.create(parser_name)
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         assert result.strip() == original
 
     def test_emphasis_variations(self):
@@ -52,10 +52,10 @@ class TestBasicRoundTrip:
             ("__bold__", "**bold**"),  # Normalized to **
             ("***bold italic***", "***bold italic***"),
         ]
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         for original, expected in test_cases:
             ast = parser.parse(original)
             result = renderer.render(ast)
@@ -70,13 +70,13 @@ class TestBasicRoundTrip:
 1. First
 2. Second
 3. Third"""
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Normalize whitespace for comparison
         assert result.strip() == original
 
@@ -86,13 +86,13 @@ class TestBasicRoundTrip:
    - Nested 1
    - Nested 2
 - Item 2"""
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Check structure is preserved
         lines = result.strip().split("\n")
         assert len(lines) == 4
@@ -101,29 +101,29 @@ class TestBasicRoundTrip:
 
     def test_code_blocks(self):
         """Test round-trip for code blocks."""
-        original = '''```python
+        original = """```python
 def hello():
     print("Hello, World!")
-```'''
-        
+```"""
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         assert result.strip() == original
 
     def test_inline_code(self):
         """Test round-trip for inline code."""
         original = "Use `print()` function to display output."
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         assert result.strip() == original
 
     def test_links(self):
@@ -132,10 +132,10 @@ def hello():
             "[Google](https://google.com)",
             '[Example](https://example.com "Example Title")',
         ]
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         for original in test_cases:
             ast = parser.parse(original)
             result = renderer.render(ast)
@@ -147,10 +147,10 @@ def hello():
             "![Alt text](image.png)",
             '![Logo](logo.png "Company Logo")',
         ]
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         for original in test_cases:
             ast = parser.parse(original)
             result = renderer.render(ast)
@@ -162,13 +162,13 @@ def hello():
 > with multiple lines
 >
 > And a new paragraph"""
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Check structure
         lines = result.strip().split("\n")
         assert all(line.startswith(">") or line == "" for line in lines)
@@ -176,10 +176,10 @@ def hello():
     def test_horizontal_rules(self):
         """Test round-trip for horizontal rules."""
         test_cases = ["---", "***", "___"]
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         for original in test_cases:
             ast = parser.parse(original)
             result = renderer.render(ast)
@@ -216,13 +216,13 @@ def example():
 
 > This is a quote
 > with multiple lines"""
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Check major sections are preserved
         assert "# Title" in result
         assert "## Lists" in result
@@ -238,13 +238,13 @@ def example():
 | -------- | -------- |
 | Cell 1   | Cell 2   |
 | Cell 3   | Cell 4   |"""
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Check table structure
         lines = result.strip().split("\n")
         assert len(lines) == 4
@@ -257,13 +257,13 @@ def example():
         """Test round-trip for escaped characters."""
         # Note: The renderer escapes special chars, so we test the concept
         original = "This has special chars: \\* \\_ \\` \\[ \\]"
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Should preserve the escaped nature
         assert "\\*" in result
         assert "\\_" in result
@@ -281,20 +281,20 @@ class TestParserComparison:
             "[Link](https://example.com)",
             "> Blockquote text",
         ]
-        
+
         for doc in test_docs:
             # Parse with both parsers
             parser1 = ParserRegistry.create("markdown-it")
             parser2 = ParserRegistry.create("mistletoe")
-            
+
             ast1 = parser1.parse(doc)
             ast2 = parser2.parse(doc)
-            
+
             # Render both ASTs
             renderer = MarkdownRenderer()
             result1 = renderer.render(ast1)
             result2 = renderer.render(ast2)
-            
+
             # Results should be very similar (might have minor differences)
             assert result1.strip() == result2.strip()
 
@@ -305,13 +305,13 @@ class TestRenderingOptions:
     def test_setext_headings(self):
         """Test rendering with setext-style headings."""
         original = "# Heading 1\n\n## Heading 2\n\n### Heading 3"
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer({"heading_style": "setext"})
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         lines = result.strip().split("\n")
         # H1 and H2 should be setext style
         assert "===" in result  # H1 underline
@@ -321,29 +321,26 @@ class TestRenderingOptions:
     def test_custom_emphasis_chars(self):
         """Test rendering with custom emphasis characters."""
         original = "*italic* and **bold**"
-        
+
         parser = ParserRegistry.create("markdown-it")
-        renderer = MarkdownRenderer({
-            "emphasis_char": "_",
-            "strong_char": "__"
-        })
-        
+        renderer = MarkdownRenderer({"emphasis_char": "_", "strong_char": "__"})
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         assert "_italic_" in result
         assert "__bold__" in result
 
     def test_custom_bullet_char(self):
         """Test rendering with custom bullet character."""
         original = "- Item 1\n- Item 2"
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer({"bullet_char": "*"})
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         assert result.startswith("* Item 1")
         assert "* Item 2" in result
 
@@ -354,52 +351,52 @@ class TestEdgeCases:
     def test_empty_document(self):
         """Test round-trip for empty document."""
         original = ""
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         assert result.strip() == original
 
     def test_whitespace_only(self):
         """Test round-trip for whitespace-only document."""
         original = "   \n\n   "
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Should normalize to empty
         assert result.strip() == ""
 
     def test_special_characters_in_code(self):
         """Test special characters in code blocks."""
-        original = '''```
+        original = """```
 Special chars: * _ ` [ ] ( ) # + - . !
-```'''
-        
+```"""
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Code content should be preserved
         assert "* _ `" in result
 
     def test_nested_emphasis(self):
         """Test nested emphasis structures."""
         original = "***bold and italic***"
-        
+
         parser = ParserRegistry.create("markdown-it")
         renderer = MarkdownRenderer()
-        
+
         ast = parser.parse(original)
         result = renderer.render(ast)
-        
+
         # Should preserve the nested structure
         assert "***" in result or "**_" in result or "_**" in result

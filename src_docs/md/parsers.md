@@ -2,10 +2,10 @@
 
 A parser takes a Markdown string and returns a `Document`. Two adapters ship with the package:
 
-| Registry name | Class | Module | Built on |
-|---|---|---|---|
-| `markdown-it` | `MarkdownItParser` | `marktripy.parsers.markdown_it` | `markdown-it-py` |
-| `mistletoe` | `MistletoeParser` | `marktripy.parsers.mistletoe_parser` | `mistletoe` |
+| Registry name | Class              | Module                               | Built on         |
+| ------------- | ------------------ | ------------------------------------ | ---------------- |
+| `markdown-it` | `MarkdownItParser` | `marktripy.parsers.markdown_it`      | `markdown-it-py` |
+| `mistletoe`   | `MistletoeParser`  | `marktripy.parsers.mistletoe_parser` | `mistletoe`      |
 
 Use `markdown-it` unless you have a reason not to. It is the adapter the test suite exercises most, and it is the only one that takes configuration. The `mistletoe` adapter drops several constructs; see [The mistletoe adapter](#the-mistletoe-adapter).
 
@@ -37,8 +37,8 @@ parser = MarkdownItParser({"preset": "default"})
 `parse(text)` runs three steps:
 
 1. `preprocess(text)` converts `\r\n` and `\r` line endings to `\n` and adds a final newline if missing.
-2. The backend parses the text, and the adapter converts the backend's tokens into `ASTNode` objects.
-3. `postprocess(doc)` returns the document. The base implementation does not change it; subclasses can override it.
+1. The backend parses the text, and the adapter converts the backend's tokens into `ASTNode` objects.
+1. `postprocess(doc)` returns the document. The base implementation does not change it; subclasses can override it.
 
 Any exception raised inside `parse()` is re-raised as `ParserError` with the message `Failed to parse Markdown: <original message>`. The original exception is available as `__cause__`. `ParserError` also has `line` and `column` attributes, but the shipped adapters do not set them.
 
@@ -48,13 +48,13 @@ Any exception raised inside `parse()` is re-raised as `ParserError` with the mes
 
 `MarkdownItParser` accepts a configuration dictionary with these keys:
 
-| Key | Default | Effect |
-|---|---|---|
-| `preset` | `"commonmark"` | `markdown-it-py` preset name: `"commonmark"`, `"default"` or `"zero"`. |
-| `options` | `{}` | Options passed to `MarkdownIt(preset, options)`, for example `{"typographer": True}`. |
-| `plugins` | `[]` | Plugin names to load from `mdit_py_plugins`: `front_matter`, `footnote`, `deflist`, `tasklists`, `attrs`. Unknown names are logged and skipped. |
-| `disable` | `[]` | Rule names passed to `md.disable()`. |
-| `enable` | `[]` | Rule names passed to `md.enable()`. |
+| Key       | Default        | Effect                                                                                                                                          |
+| --------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `preset`  | `"commonmark"` | `markdown-it-py` preset name: `"commonmark"`, `"default"` or `"zero"`.                                                                          |
+| `options` | `{}`           | Options passed to `MarkdownIt(preset, options)`, for example `{"typographer": True}`.                                                           |
+| `plugins` | `[]`           | Plugin names to load from `mdit_py_plugins`: `front_matter`, `footnote`, `deflist`, `tasklists`, `attrs`. Unknown names are logged and skipped. |
+| `disable` | `[]`           | Rule names passed to `md.disable()`.                                                                                                            |
+| `enable`  | `[]`           | Rule names passed to `md.enable()`.                                                                                                             |
 
 The adapter always enables the `html_inline` and `html_block` rules unless `options["html"]` is `False`.
 
@@ -71,23 +71,23 @@ ParserRegistry.create("markdown-it", {"preset": "default"}).get_capabilities()["
 
 The adapter maps `markdown-it-py` tokens to nodes as follows:
 
-| Token | Node |
-|---|---|
-| `heading_open` | `Heading(level=…)` from the tag (`h2` → 2) |
-| `paragraph_open` | `Paragraph` |
-| `blockquote_open` | `BlockQuote` |
-| `hr` | `HorizontalRule` |
-| `fence`, `code_block` | `CodeBlock(content, language=info)` |
-| `bullet_list_open` / `ordered_list_open` | `List(ordered=…, start=…, tight=…)` |
-| `list_item_open` | `ListItem` |
-| `em_open`, `strong_open` | `Emphasis`, `Strong` |
-| `s_open` | a plain `ASTNode(type="strikethrough")` |
-| `link_open` | `Link(href, title)` |
-| `image` | `Image(src, alt, title)` |
-| `code_inline` | `InlineCode` |
-| `text` | `Text` |
-| `softbreak`, `hardbreak` | `Text("\n")` |
-| `html_inline`, `html_block` | `Text` holding the raw HTML |
+| Token                                        | Node                                                |
+| -------------------------------------------- | --------------------------------------------------- |
+| `heading_open`                               | `Heading(level=…)` from the tag (`h2` → 2)          |
+| `paragraph_open`                             | `Paragraph`                                         |
+| `blockquote_open`                            | `BlockQuote`                                        |
+| `hr`                                         | `HorizontalRule`                                    |
+| `fence`, `code_block`                        | `CodeBlock(content, language=info)`                 |
+| `bullet_list_open` / `ordered_list_open`     | `List(ordered=…, start=…, tight=…)`                 |
+| `list_item_open`                             | `ListItem`                                          |
+| `em_open`, `strong_open`                     | `Emphasis`, `Strong`                                |
+| `s_open`                                     | a plain `ASTNode(type="strikethrough")`             |
+| `link_open`                                  | `Link(href, title)`                                 |
+| `image`                                      | `Image(src, alt, title)`                            |
+| `code_inline`                                | `InlineCode`                                        |
+| `text`                                       | `Text`                                              |
+| `softbreak`, `hardbreak`                     | `Text("\n")`                                        |
+| `html_inline`, `html_block`                  | `Text` holding the raw HTML                         |
 | `table_open`, `tr_open`, `th_open`/`td_open` | `Table`, `TableRow`, `TableCell(header=…, align=…)` |
 
 Tokens not in this list are skipped. Two consequences:

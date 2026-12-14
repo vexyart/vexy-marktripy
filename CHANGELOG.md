@@ -52,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.0] - 2025-01-28
 
 ### Added
+
 - Complete markdown-it-py parser adapter implementation
   - Token to AST conversion with full inline content support
   - Proper handling of all node types including nested structures
@@ -76,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - twine added for package publishing
 
 ### Fixed
+
 - Heading content parsing now correctly processes inline tokens
 - Token.tight attribute handled with safe fallback
 - ASTNode clone method uses copy.copy for proper inheritance
@@ -85,12 +87,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - All ruff linter warnings resolved
 
 ### Changed
+
 - Updated TODO.md to mark Phase 1 tasks as completed
 - Enhanced WORK.md with detailed progress tracking
 
 ## [0.1.0] - 2025-01-28
 
 ### Added
+
 - Initial project structure created with `uv` package manager
 - Comprehensive `pyproject.toml` with all dependencies and tool configurations
 - Core package architecture with modules: core, parsers, renderers, transformers, extensions, utils
@@ -106,12 +110,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Development environment set up with Python 3.12, pytest, ruff, black, and hypothesis
 
 ### Infrastructure
+
 - Configured pytest with coverage reporting
 - Set up ruff linting with comprehensive rule selection
 - Configured black code formatting with 100-character line length
 - Added tool configurations for consistent development experience
 
 ### Dependencies
+
 - Core: fire (CLI), rich (terminal UI), markdown-it-py (parser), mistletoe (parser), loguru (logging)
 - Development: pytest, pytest-cov, ruff, black, hypothesis, mypy, twine
 

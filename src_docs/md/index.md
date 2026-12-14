@@ -24,8 +24,8 @@ print(MarkdownRenderer().render(doc))
 Every operation follows the same three stages:
 
 1. **Parse.** A parser adapter reads Markdown text and builds a `Document` node. Two adapters ship with the package: one built on `markdown-it-py` and one built on `mistletoe`.
-2. **Change.** You edit the tree directly, or you run *transformers* (heading level changes, heading IDs, a table of contents, reference-style links) and *extensions* (strikethrough, task lists, `++key++` keyboard notation).
-3. **Render.** A renderer walks the tree and produces text. `MarkdownRenderer` writes Markdown, `HTMLRenderer` writes HTML.
+1. **Change.** You edit the tree directly, or you run *transformers* (heading level changes, heading IDs, a table of contents, reference-style links) and *extensions* (strikethrough, task lists, `++key++` keyboard notation).
+1. **Render.** A renderer walks the tree and produces text. `MarkdownRenderer` writes Markdown, `HTMLRenderer` writes HTML.
 
 All three stages share one node model, described in [The AST](ast.md). Because both parsers produce the same node types, a transformer or renderer does not need to know which parser built the tree.
 
@@ -39,16 +39,16 @@ The package is at an early stage (`Development Status :: 3 - Alpha` in `pyprojec
 
 ## Where to go next
 
-| If you want to… | Read |
-|---|---|
-| Install the package | [Installation](installation.md) |
-| Run a first parse and render | [Quickstart](quickstart.md) |
-| Understand the node classes and tree methods | [The AST](ast.md) |
-| Choose and configure a parser | [Parsers](parsers.md) |
-| Control Markdown or HTML output | [Renderers](renderers.md) |
-| Shift headings, add IDs, build a TOC | [Transformers](transformers.md) |
-| Add strikethrough, task lists or `++key++` | [Extensions](extensions.md) |
-| Check a tree for structural problems | [Validation and utilities](validation.md) |
-| Look up a class or function | [API reference](api.md) |
-| See how the modules fit together | [Architecture](architecture.md) |
-| Run the tests or build the docs | [Contributing](contributing.md) |
+| If you want to…                              | Read                                      |
+| -------------------------------------------- | ----------------------------------------- |
+| Install the package                          | [Installation](installation.md)           |
+| Run a first parse and render                 | [Quickstart](quickstart.md)               |
+| Understand the node classes and tree methods | [The AST](ast.md)                         |
+| Choose and configure a parser                | [Parsers](parsers.md)                     |
+| Control Markdown or HTML output              | [Renderers](renderers.md)                 |
+| Shift headings, add IDs, build a TOC         | [Transformers](transformers.md)           |
+| Add strikethrough, task lists or `++key++`   | [Extensions](extensions.md)               |
+| Check a tree for structural problems         | [Validation and utilities](validation.md) |
+| Look up a class or function                  | [API reference](api.md)                   |
+| See how the modules fit together             | [Architecture](architecture.md)           |
+| Run the tests or build the docs              | [Contributing](contributing.md)           |

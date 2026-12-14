@@ -3,17 +3,17 @@
 An extension bundles three optional pieces of behaviour for one feature:
 
 1. an **AST transformation** that runs after parsing (`transform_ast`),
-2. a **render method** for HTML (`register_html_renderer`),
-3. a **render method** for Markdown (`register_markdown_renderer`).
+1. a **render method** for HTML (`register_html_renderer`),
+1. a **render method** for Markdown (`register_markdown_renderer`).
 
 The shipped extensions do all their work in these hooks. They do not add tokenizer rules: the `register_inline_rule` and `register_block_rule` hooks exist on the base class but the shipped extensions only log a message there.
 
-| Extension | Module | Name | Syntax |
-|---|---|---|---|
-| `StrikethroughExtension` | `marktripy.extensions.strikethrough` | `strikethrough` | `~~text~~` |
-| `TaskListExtension` | `marktripy.extensions.tasklist` | `tasklist` | `- [ ] item`, `- [x] item` |
-| `KbdExtension` | `marktripy.extensions.kbd` | `kbd` | `++key++` |
-| `GFMExtension` | `marktripy.extensions.gfm` | `gfm` | Strikethrough plus task lists |
+| Extension                | Module                               | Name            | Syntax                        |
+| ------------------------ | ------------------------------------ | --------------- | ----------------------------- |
+| `StrikethroughExtension` | `marktripy.extensions.strikethrough` | `strikethrough` | `~~text~~`                    |
+| `TaskListExtension`      | `marktripy.extensions.tasklist`      | `tasklist`      | `- [ ] item`, `- [x] item`    |
+| `KbdExtension`           | `marktripy.extensions.kbd`           | `kbd`           | `++key++`                     |
+| `GFMExtension`           | `marktripy.extensions.gfm`           | `gfm`           | Strikethrough plus task lists |
 
 ## Use extensions
 
@@ -23,46 +23,46 @@ Prerequisites: a parser and the renderers you plan to use.
 
 1. Create the parser. Use the `default` preset if you need strikethrough or tables:
 
-    ```python
-    from marktripy.core.parser import ParserRegistry
-    from marktripy.parsers import markdown_it
+   ```python
+   from marktripy.core.parser import ParserRegistry
+   from marktripy.parsers import markdown_it
 
-    parser = ParserRegistry.create("markdown-it", {"preset": "default"})
-    ```
+   parser = ParserRegistry.create("markdown-it", {"preset": "default"})
+   ```
 
-2. Register the extensions:
+1. Register the extensions:
 
-    ```python
-    from marktripy.extensions.base import ExtensionManager
-    from marktripy.extensions.gfm import GFMExtension
-    from marktripy.extensions.kbd import KbdExtension
+   ```python
+   from marktripy.extensions.base import ExtensionManager
+   from marktripy.extensions.gfm import GFMExtension
+   from marktripy.extensions.kbd import KbdExtension
 
-    manager = ExtensionManager()
-    manager.register(GFMExtension())
-    manager.register(KbdExtension())
-    ```
+   manager = ExtensionManager()
+   manager.register(GFMExtension())
+   manager.register(KbdExtension())
+   ```
 
-3. Attach the render methods to each renderer instance. The second argument is `"html"` or `"markdown"`:
+1. Attach the render methods to each renderer instance. The second argument is `"html"` or `"markdown"`:
 
-    ```python
-    from marktripy.renderers.html import HTMLRenderer
-    from marktripy.renderers.markdown import MarkdownRenderer
+   ```python
+   from marktripy.renderers.html import HTMLRenderer
+   from marktripy.renderers.markdown import MarkdownRenderer
 
-    html = HTMLRenderer()
-    md = MarkdownRenderer()
-    manager.apply_renderer_extensions(html, "html")
-    manager.apply_renderer_extensions(md, "markdown")
-    ```
+   html = HTMLRenderer()
+   md = MarkdownRenderer()
+   manager.apply_renderer_extensions(html, "html")
+   manager.apply_renderer_extensions(md, "markdown")
+   ```
 
-4. Parse, then run the AST transformations, then render:
+1. Parse, then run the AST transformations, then render:
 
-    ```python
-    doc = parser.parse("Press ++Enter++. ~~old~~ new.\n\n- [ ] todo\n- [x] done\n")
-    doc = manager.apply_ast_transformations(doc)
+   ```python
+   doc = parser.parse("Press ++Enter++. ~~old~~ new.\n\n- [ ] todo\n- [x] done\n")
+   doc = manager.apply_ast_transformations(doc)
 
-    print(html.render(doc))
-    print(md.render(doc))
-    ```
+   print(html.render(doc))
+   print(md.render(doc))
+   ```
 
 The HTML output:
 
@@ -85,15 +85,15 @@ If you skip step 3, the renderer has no method for the new node types: `HTMLRend
 
 ### Manager methods
 
-| Method | What it does |
-|---|---|
-| `register(extension)` | Adds the extension and calls its `setup()`. Raises `ValueError` if the name is taken or a dependency from `get_dependencies()` is not registered yet. |
-| `unregister(name)` | Calls `teardown()` and removes the extension. Raises `KeyError` if unknown, `ValueError` if another extension depends on it. |
-| `get(name)` | Returns the registered extension. Raises `KeyError` if unknown. |
-| `list_extensions()` | Returns the names in load order. |
-| `apply_parser_extensions(parser)` | Calls `register_inline_rule` and `register_block_rule` on every extension. |
-| `apply_ast_transformations(ast)` | Calls `transform_ast` on every extension, feeding each result to the next, and returns the final tree. |
-| `apply_renderer_extensions(renderer, format="html")` | Calls `register_html_renderer` or `register_markdown_renderer` on every extension. |
+| Method                                               | What it does                                                                                                                                          |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `register(extension)`                                | Adds the extension and calls its `setup()`. Raises `ValueError` if the name is taken or a dependency from `get_dependencies()` is not registered yet. |
+| `unregister(name)`                                   | Calls `teardown()` and removes the extension. Raises `KeyError` if unknown, `ValueError` if another extension depends on it.                          |
+| `get(name)`                                          | Returns the registered extension. Raises `KeyError` if unknown.                                                                                       |
+| `list_extensions()`                                  | Returns the names in load order.                                                                                                                      |
+| `apply_parser_extensions(parser)`                    | Calls `register_inline_rule` and `register_block_rule` on every extension.                                                                            |
+| `apply_ast_transformations(ast)`                     | Calls `transform_ast` on every extension, feeding each result to the next, and returns the final tree.                                                |
+| `apply_renderer_extensions(renderer, format="html")` | Calls `register_html_renderer` or `register_markdown_renderer` on every extension.                                                                    |
 
 ## Strikethrough
 

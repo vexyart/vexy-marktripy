@@ -123,10 +123,10 @@ The Python ecosystem has numerous Markdown parsers, each with different strength
 After extensive research (see `/ref` directory), I found that no single library perfectly addressed the need for:
 
 1. **Clean AST manipulation** - Easy traversal and modification of document structure
-2. **Round-trip conversion** - Parse Markdown → AST → Markdown without losing formatting
-3. **Extensibility** - Simple API for adding custom syntax
-4. **Performance** - Fast enough for real-world documents
-5. **Standards compliance** - CommonMark compliant with GFM extensions
+1. **Round-trip conversion** - Parse Markdown → AST → Markdown without losing formatting
+1. **Extensibility** - Simple API for adding custom syntax
+1. **Performance** - Fast enough for real-world documents
+1. **Standards compliance** - CommonMark compliant with GFM extensions
 
 ### The Research Journey
 
@@ -148,10 +148,10 @@ Key findings:
 `marktripy` combines the best ideas from existing libraries:
 
 1. **Dual-parser architecture**: Use `markdown-it-py` for extensibility and `mistletoe` for AST manipulation
-2. **Unified AST format**: Convert between parser representations transparently
-3. **Preserving formatting**: Track source positions and whitespace for faithful round-trips
-4. **Plugin-first design**: Everything beyond core CommonMark is a plugin
-5. **Type safety**: Full type hints with `mypy --strict` compatibility
+1. **Unified AST format**: Convert between parser representations transparently
+1. **Preserving formatting**: Track source positions and whitespace for faithful round-trips
+1. **Plugin-first design**: Everything beyond core CommonMark is a plugin
+1. **Type safety**: Full type hints with `mypy --strict` compatibility
 
 ## Technical Architecture
 
@@ -216,13 +216,13 @@ class Extension:
 ### Rendering Pipeline
 
 1. **AST → Markdown**: Preserves formatting, handles custom nodes
-2. **AST → HTML**: Configurable sanitization, custom handlers
-3. **AST → JSON**: Serialization for processing pipelines
+1. **AST → HTML**: Configurable sanitization, custom handlers
+1. **AST → JSON**: Serialization for processing pipelines
 
 ### Performance Optimizations
 
 - Lazy parsing for large documents
-- Streaming renderers for memory efficiency  
+- Streaming renderers for memory efficiency
 - Optional C extensions via `umarkdown` backend
 - Caching for repeated transformations
 

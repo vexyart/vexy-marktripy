@@ -10,12 +10,12 @@ tags: [Installation]
 - Python 3.12 or later (`requires-python = ">=3.12"` in `pyproject.toml`).
 - The runtime dependencies are installed automatically:
 
-| Package | Used for |
-|---|---|
+| Package                           | Used for                                                                                                                      |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `markdown-it-py[linkify,plugins]` | The `markdown-it` parser adapter and its optional plugins (front matter, footnotes, definition lists, task lists, attributes) |
-| `mistletoe` | The `mistletoe` parser adapter |
-| `loguru` | Debug logging (disabled by default) |
-| `fire`, `rich` | Declared dependencies; the package does not currently use them |
+| `mistletoe`                       | The `mistletoe` parser adapter                                                                                                |
+| `loguru`                          | Debug logging (disabled by default)                                                                                           |
+| `fire`, `rich`                    | Declared dependencies; the package does not currently use them                                                                |
 
 ## Install from PyPI
 
@@ -51,22 +51,22 @@ Prerequisites: Git and `uv`.
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-marktripy
-    cd vexy-marktripy
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-marktripy
+   cd vexy-marktripy
+   ```
 
-2. Create the environment and install the package in editable mode with its development tools:
+1. Create the environment and install the package in editable mode with its development tools:
 
-    ```bash
-    uv sync --dev
-    ```
+   ```bash
+   uv sync --dev
+   ```
 
-3. Run the tests to confirm the checkout works:
+1. Run the tests to confirm the checkout works:
 
-    ```bash
-    uv run pytest -q
-    ```
+   ```bash
+   uv run pytest -q
+   ```
 
 The `dev` dependency group adds `pytest`, `pytest-benchmark`, `pytest-cov`, `hypothesis`, `mypy`, `ruff`, `black`, `twine` and `hatch`. See [Contributing](contributing.md) for the test and build commands.
 

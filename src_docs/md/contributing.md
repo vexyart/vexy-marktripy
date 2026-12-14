@@ -18,15 +18,15 @@ uv run pytest -q
 
 The suite lives in `tests/`:
 
-| File | Covers |
-|---|---|
-| `test_basic.py` | Parser registration, HTML rendering, AST methods |
-| `test_roundtrip.py` | Markdown → AST → Markdown |
-| `test_transformers.py` | Heading, ID and TOC transformers |
-| `test_gfm_extensions.py` | Strikethrough, task lists, the GFM bundle |
-| `test_kbd_extension.py` | `++key++` parsing and rendering |
-| `test_hypothesis.py` | Property-based tests with `hypothesis` |
-| `test_benchmark.py` | Timing benchmarks with `pytest-benchmark` |
+| File                     | Covers                                           |
+| ------------------------ | ------------------------------------------------ |
+| `test_basic.py`          | Parser registration, HTML rendering, AST methods |
+| `test_roundtrip.py`      | Markdown → AST → Markdown                        |
+| `test_transformers.py`   | Heading, ID and TOC transformers                 |
+| `test_gfm_extensions.py` | Strikethrough, task lists, the GFM bundle        |
+| `test_kbd_extension.py`  | `++key++` parsing and rendering                  |
+| `test_hypothesis.py`     | Property-based tests with `hypothesis`           |
+| `test_benchmark.py`      | Timing benchmarks with `pytest-benchmark`        |
 
 Skip the benchmarks for a faster run. `-k` matches test and file names, so this deselects everything in `test_benchmark.py`:
 
@@ -59,21 +59,22 @@ This removes `dist/`, runs `uv build` and checks the result with `twine check`. 
 The documentation sources are the Markdown files in `src_docs/md/`. ProperDocs reads `src_docs/mkdocs.yml` and builds the site into `docs/` with fly-january 0.4.0 or later (remote theme assets). This unofficial site uses `extra.fly.chrome: none`. GitHub Pages serves the result at <https://vexy.dev/vexy-marktripy/>.
 
 1. Edit or add pages in `src_docs/md/`. Add new pages to `src_docs/md/.nav.yml`.
-2. Preview the site while you edit:
 
-    ```bash
-    src_docs/build.sh serve
-    ```
+1. Preview the site while you edit:
 
-    The preview runs at `http://127.0.0.1:8000`.
+   ```bash
+   src_docs/build.sh serve
+   ```
 
-3. Run the strict build. Any build warning causes it to fail.
+   The preview runs at `http://127.0.0.1:8000`.
 
-    ```bash
-    ./build.sh docs
-    ```
+1. Run the strict build. Any build warning causes it to fail.
 
-4. Commit both `src_docs/` and the regenerated `docs/`.
+   ```bash
+   ./build.sh docs
+   ```
+
+1. Commit both `src_docs/` and the regenerated `docs/`.
 
 On every push to `master` that touches `src_docs/`, the `Docs` workflow (`.github/workflows/docs.yml`) rebuilds `docs/` and commits the result.
 

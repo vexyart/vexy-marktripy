@@ -6,12 +6,12 @@ These behaviours were confirmed by running the current code. Each entry says wha
 
 The README examples use `parse_markdown`, `render_markdown`, `markdown_to_html`, `create_extension` and a `Parser(extensions=…)` constructor. None of these exist. Use the module-level classes:
 
-| README name | Use instead |
-|---|---|
-| `parse_markdown(text)` | `ParserRegistry.create("markdown-it").parse(text)` |
-| `render_markdown(ast)` | `MarkdownRenderer().render(ast)` |
-| `markdown_to_html(text)` | `HTMLRenderer().render(ParserRegistry.create("markdown-it").parse(text))` |
-| `create_extension(…)` | Subclass `Extension`; see [Extensions](extensions.md#write-your-own-extension) |
+| README name              | Use instead                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `parse_markdown(text)`   | `ParserRegistry.create("markdown-it").parse(text)`                             |
+| `render_markdown(ast)`   | `MarkdownRenderer().render(ast)`                                               |
+| `markdown_to_html(text)` | `HTMLRenderer().render(ParserRegistry.create("markdown-it").parse(text))`      |
+| `create_extension(…)`    | Subclass `Extension`; see [Extensions](extensions.md#write-your-own-extension) |
 
 ## No command-line tool
 

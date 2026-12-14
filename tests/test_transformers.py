@@ -181,7 +181,7 @@ class TestIDGenerator:
         doc = Document()
         h1 = Heading(level=1)
         h1.add_child(Text(content="Title"))
-        
+
         # Create table with content
         table = Table()
         row = TableRow()
@@ -189,7 +189,7 @@ class TestIDGenerator:
         cell.add_child(Text(content="Data Table"))
         row.add_child(cell)
         table.add_child(row)
-        
+
         doc.add_child(h1)
         doc.add_child(table)
 
@@ -254,9 +254,7 @@ class TestLinkReference:
 
         # Check reference section was added
         # Last children should be reference paragraphs
-        last_paras = [
-            child for child in result.children[-3:] if child.type == "paragraph"
-        ]
+        last_paras = [child for child in result.children[-3:] if child.type == "paragraph"]
         assert len(last_paras) >= 2  # At least 2 unique URLs
 
     def test_convert_to_reference_links_text(self):

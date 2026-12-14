@@ -849,18 +849,18 @@ result = pypandoc.convert_text(json.dumps(ast), 'md', format='json')
 
 ## 11. Performance comparison matrix
 
-| Package | Performance | AST Access | Round-trip | Extensibility |
-| --- | --- | --- | --- | --- |
-| **markdown-it-pyrs** | ⚡ 20x faster | Limited | ❌ No | Pre-compiled only |
-| **umarkdown** | ⚡ Ultra-fast | ❌ No | ❌ No | ❌ None |
-| **tree-sitter-markdown** | ⚡ Very fast | Read-only | ❌ No | Limited |
-| **mistune 3.0+** | 🚀 Fast | ✅ Yes | ⚠️ Partial | ✅ Good |
-| **markdown2** | 🚀 Fast | ❌ No | ❌ No | ⚠️ Limited |
-| **marko** | 🐌 3x slower | ✅ Yes | ✅ Yes | ✅ Excellent |
-| **Markdown** | ✅ Good | ElementTree | ❌ No | ✅ Excellent |
-| **markdown-it-py** | ✅ Moderate | ✅ Tokens | ⚠️ Limited | ✅ Excellent |
-| **MyST-docutils** | ✅ Good | ✅ Yes | ⚠️ Limited | ✅ Excellent |
-| **mistletoe** | ✅ Good | ✅ Yes | ✅ Perfect | ✅ Excellent |
+| Package                  | Performance   | AST Access  | Round-trip | Extensibility     |
+| ------------------------ | ------------- | ----------- | ---------- | ----------------- |
+| **markdown-it-pyrs**     | ⚡ 20x faster | Limited     | ❌ No      | Pre-compiled only |
+| **umarkdown**            | ⚡ Ultra-fast | ❌ No       | ❌ No      | ❌ None           |
+| **tree-sitter-markdown** | ⚡ Very fast  | Read-only   | ❌ No      | Limited           |
+| **mistune 3.0+**         | 🚀 Fast       | ✅ Yes      | ⚠️ Partial | ✅ Good           |
+| **markdown2**            | 🚀 Fast       | ❌ No       | ❌ No      | ⚠️ Limited        |
+| **marko**                | 🐌 3x slower  | ✅ Yes      | ✅ Yes     | ✅ Excellent      |
+| **Markdown**             | ✅ Good       | ElementTree | ❌ No      | ✅ Excellent      |
+| **markdown-it-py**       | ✅ Moderate   | ✅ Tokens   | ⚠️ Limited | ✅ Excellent      |
+| **MyST-docutils**        | ✅ Good       | ✅ Yes      | ⚠️ Limited | ✅ Excellent      |
+| **mistletoe**            | ✅ Good       | ✅ Yes      | ✅ Perfect | ✅ Excellent      |
 
 ## 12. Choosing the right package
 

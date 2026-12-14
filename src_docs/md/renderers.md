@@ -2,10 +2,10 @@
 
 A renderer turns a `Document` into a string. Two renderers ship with the package and register themselves when their module is imported:
 
-| Registry name | Class | Module | Output |
-|---|---|---|---|
-| `markdown` | `MarkdownRenderer` | `marktripy.renderers.markdown` | Markdown |
-| `html` | `HTMLRenderer` | `marktripy.renderers.html` | HTML fragment (no `<html>` or `<body>`) |
+| Registry name | Class              | Module                         | Output                                  |
+| ------------- | ------------------ | ------------------------------ | --------------------------------------- |
+| `markdown`    | `MarkdownRenderer` | `marktripy.renderers.markdown` | Markdown                                |
+| `html`        | `HTMLRenderer`     | `marktripy.renderers.html`     | HTML fragment (no `<html>` or `<body>`) |
 
 ```python
 from marktripy.renderers.base import RendererRegistry
@@ -43,16 +43,16 @@ print(html.render(doc))   # <aside></aside>
 
 ### Options
 
-| Key | Default | Effect |
-|---|---|---|
-| `heading_style` | `"atx"` | `"setext"` writes level 1 and 2 headings with `===` / `---` underlines. Levels 3–6 always use `#`. |
-| `emphasis_char` | `"*"` | Delimiter for `emphasis` nodes, for example `"_"`. |
-| `strong_char` | `"**"` | Delimiter for `strong` nodes, for example `"__"`. |
-| `bullet_char` | `"-"` | Marker for unordered list items. |
-| `code_fence` | `` "`" `` | Character repeated three times to fence code blocks. `"~"` gives `~~~`. |
-| `line_width` | `0` | If greater than 0, paragraph text is re-wrapped at this width. `0` means no wrapping. |
-| `preserve_format` | `False` | Stored on the renderer but not used by any method. |
-| `indent` | `"  "` | Used by `get_indent()`. List rendering uses a fixed three-space continuation indent instead. |
+| Key               | Default   | Effect                                                                                             |
+| ----------------- | --------- | -------------------------------------------------------------------------------------------------- |
+| `heading_style`   | `"atx"`   | `"setext"` writes level 1 and 2 headings with `===` / `---` underlines. Levels 3–6 always use `#`. |
+| `emphasis_char`   | `"*"`     | Delimiter for `emphasis` nodes, for example `"_"`.                                                 |
+| `strong_char`     | `"**"`    | Delimiter for `strong` nodes, for example `"__"`.                                                  |
+| `bullet_char`     | `"-"`     | Marker for unordered list items.                                                                   |
+| `code_fence`      | `` "`" `` | Character repeated three times to fence code blocks. `"~"` gives `~~~`.                            |
+| `line_width`      | `0`       | If greater than 0, paragraph text is re-wrapped at this width. `0` means no wrapping.              |
+| `preserve_format` | `False`   | Stored on the renderer but not used by any method.                                                 |
+| `indent`          | `"  "`    | Used by `get_indent()`. List rendering uses a fixed three-space continuation indent instead.       |
 
 Example with non-default options:
 
@@ -105,14 +105,14 @@ The escaped Markdown renders to the same text, but it is not byte-for-byte what 
 
 The option names follow `markdown-it` conventions.
 
-| Key | Default | Effect |
-|---|---|---|
-| `xhtml` | `False` | Writes `<hr />` and `<img … />` instead of `<hr>` and `<img …>`. |
-| `breaks` | `False` | Replaces each newline inside a text node with `<br>` plus a newline. |
-| `langPrefix` | `"language-"` | Prefix for the `class` added to code blocks with a language. |
-| `typographer` | `False` | Replaces `--` with an em dash (`—`) and `...` with an ellipsis (`…`) in text nodes. Quote replacement is not implemented. |
-| `quotes` | `'""' + "''"` | Stored but unused, because quote replacement is not implemented. |
-| `linkify` | `False` | Stored but unused. |
+| Key           | Default       | Effect                                                                                                                    |
+| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `xhtml`       | `False`       | Writes `<hr />` and `<img … />` instead of `<hr>` and `<img …>`.                                                          |
+| `breaks`      | `False`       | Replaces each newline inside a text node with `<br>` plus a newline.                                                      |
+| `langPrefix`  | `"language-"` | Prefix for the `class` added to code blocks with a language.                                                              |
+| `typographer` | `False`       | Replaces `--` with an em dash (`—`) and `...` with an ellipsis (`…`) in text nodes. Quote replacement is not implemented. |
+| `quotes`      | `'""' + "''"` | Stored but unused, because quote replacement is not implemented.                                                          |
+| `linkify`     | `False`       | Stored but unused.                                                                                                        |
 
 Example:
 

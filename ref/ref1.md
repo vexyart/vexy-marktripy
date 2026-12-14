@@ -1,26 +1,26 @@
 # Practical Python Guide to Advanced Markdown Processing
 
-This handbook dives deeply into eight modern Markdown-related Python packages—`markdown`, `markdown2[all]`, `myst-docutils`, `marko`, `tree-sitter-markdown`, `umarkdown[cli]`, `markdown-it-py[linkify,plugins]`, and `markdown-it-pyrs`.  
+This handbook dives deeply into eight modern Markdown-related Python packages—`markdown`, `markdown2[all]`, `myst-docutils`, `marko`, `tree-sitter-markdown`, `umarkdown[cli]`, `markdown-it-py[linkify,plugins]`, and `markdown-it-pyrs`.\
 For each library you will find:
 
 - A quick “Markdown → HTML” recipe.
 - An intermediate-representation workflow that shows how to parse, manipulate (e.g., demote headings and inject IDs), and re-serialise to Markdown.
 - A step-by-step extension example that converts the custom syntax `++text++` into `text` in both HTML output and round-trip Markdown.
-- Comparative tables, best-practice tips, and pitfalls.  
+- Comparative tables, best-practice tips, and pitfalls.\
   The guide closes with a catalogue of additional AST-capable libraries and formatter/round-trippers to broaden your toolbox.
 
 ## 1 Overview: Choosing the Right Engine
 
-| Package | Spec Compliance | Speed (CommonMark spec file, lower is better) | Native AST | Pluggable | CLI bundled | Good for |
-| --- | --- | --- | --- | --- | --- | --- |
-| markdown (a.k.a. _Python-Markdown_) | Original Markdown[1] | 122 ms[2] | ElementTree tokens[3] | Pre/Block/Inline APIs[4] | `python -m markdown`[5] | Blog engines, extension tinkerers |
-| markdown2[all] | Original + extras[6] | 131 ms[2] | Regex tokens[7] | “extras” list[8] | `markdown2` | Quick one-off conversions |
-| myst-docutils | CommonMark + MyST[9] | 150 ms[10] | Docutils nodes[11] | Sphinx-style roles/directives[12] | `myst-docutils-html`[9] | Scientific docs (Sphinx) |
-| marko | CommonMark v0.30[13] | 90 ms[14] | Pure-Python AST[15] | Mix-in extensions[15] | `marko` | Readable API, easy custom syntax |
-| tree-sitter-markdown | CommonMark + GFM highlights[16] | Native C parser (≈3 ms via Rust/Python FFI)[17] | Concrete syntax tree (CST) | Language queries[18] | Used via `tree_sitter_languages`[19] | Editor tooling, static analysis |
-| umarkdown[cli] | CMark C core[20] | 5 ms[20] | C AST nodes | N/A (wrapper) | `umarkdown` | Raw speed in pipelines |
-| markdown-it-py[linkify,plugins] | 100% CommonMark + GFM extras[21] | 9 ms[2] | Token stream + SyntaxTreeNode[22] | Rule/Renderer plugins[23] | `markdown-it` | Feature-rich docs, plugin ecosystem |
-| markdown-it-pyrs | Same spec as above; Rust core[24] | 0.3 ms (20× faster than `markdown-it-py`)[24] | `Node` tree[24] | Rust plugins only (beta) | import-only | Very large docs, speed critical |
+| Package                             | Spec Compliance                   | Speed (CommonMark spec file, lower is better)   | Native AST                        | Pluggable                         | CLI bundled                          | Good for                            |
+| ----------------------------------- | --------------------------------- | ----------------------------------------------- | --------------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------- |
+| markdown (a.k.a. _Python-Markdown_) | Original Markdown[1]              | 122 ms[2]                                       | ElementTree tokens[3]             | Pre/Block/Inline APIs[4]          | `python -m markdown`[5]              | Blog engines, extension tinkerers   |
+| markdown2[all]                      | Original + extras[6]              | 131 ms[2]                                       | Regex tokens[7]                   | “extras” list[8]                  | `markdown2`                          | Quick one-off conversions           |
+| myst-docutils                       | CommonMark + MyST[9]              | 150 ms[10]                                      | Docutils nodes[11]                | Sphinx-style roles/directives[12] | `myst-docutils-html`[9]              | Scientific docs (Sphinx)            |
+| marko                               | CommonMark v0.30[13]              | 90 ms[14]                                       | Pure-Python AST[15]               | Mix-in extensions[15]             | `marko`                              | Readable API, easy custom syntax    |
+| tree-sitter-markdown                | CommonMark + GFM highlights[16]   | Native C parser (≈3 ms via Rust/Python FFI)[17] | Concrete syntax tree (CST)        | Language queries[18]              | Used via `tree_sitter_languages`[19] | Editor tooling, static analysis     |
+| umarkdown[cli]                      | CMark C core[20]                  | 5 ms[20]                                        | C AST nodes                       | N/A (wrapper)                     | `umarkdown`                          | Raw speed in pipelines              |
+| markdown-it-py[linkify,plugins]     | 100% CommonMark + GFM extras[21]  | 9 ms[2]                                         | Token stream + SyntaxTreeNode[22] | Rule/Renderer plugins[23]         | `markdown-it`                        | Feature-rich docs, plugin ecosystem |
+| markdown-it-pyrs                    | Same spec as above; Rust core[24] | 0.3 ms (20× faster than `markdown-it-py`)[24]   | `Node` tree[24]                   | Rust plugins only (beta)          | import-only                          | Very large docs, speed critical     |
 
 ## 2 Quick Recipes: Markdown → HTML
 
@@ -104,9 +104,9 @@ html = md.render(text)
 Below is a generic algorithm; individual implementations follow.
 
 1. Parse Markdown to an intermediate AST or token stream.
-2. Walk the structure, lowering `h1→h2`, `h2→h3`, etc.
-3. Assign `id` attributes (`slugify(text)`) where missing.
-4. Serialise back to Markdown.
+1. Walk the structure, lowering `h1→h2`, `h2→h3`, etc.
+1. Assign `id` attributes (`slugify(text)`) where missing.
+1. Serialise back to Markdown.
 
 ### 3.1 With `markdown-it-py` Tokens
 
@@ -245,32 +245,32 @@ Add CSS for `.kbd {…}` in HTML writer.
 
 ## 5 Additional Markdown ↔ AST Libraries
 
-| Library | Round-trip? | Core Idea | Notes |
-| --- | --- | --- | --- |
-| `commonmark-py` | Yes | Produces JSON AST; renders HTML and Markdown[26] | Fast, spec-compliant |
-| `mistune>=3` | Yes | Native AST renderer and plugin hook[27] | Supports “renderer='ast'” |
-| `mdformat` | Yes | Uses `markdown-it-py` AST, guarantees stable output style[28] | Excellent pre-commit hook |
-| `markdownify` / `html-to-markdown` | HTML→MD only | BeautifulSoup walker[29][30] | Convert scraped HTML |
-| `mdast-util` family (JS) | MD→MDAST→MD | If you need Node sidecar |
-| `remark-py` (community port) | In progress | MDAST pipelines | Good for complex lint tasks |
-| `mdformat-myst`, `mdformat-gfm` | Parser plugins for mdformat | Round-trip MyST & GFM tables[31] |  |
+| Library                            | Round-trip?                 | Core Idea                                                     | Notes                       |
+| ---------------------------------- | --------------------------- | ------------------------------------------------------------- | --------------------------- |
+| `commonmark-py`                    | Yes                         | Produces JSON AST; renders HTML and Markdown[26]              | Fast, spec-compliant        |
+| `mistune>=3`                       | Yes                         | Native AST renderer and plugin hook[27]                       | Supports “renderer='ast'”   |
+| `mdformat`                         | Yes                         | Uses `markdown-it-py` AST, guarantees stable output style[28] | Excellent pre-commit hook   |
+| `markdownify` / `html-to-markdown` | HTML→MD only                | BeautifulSoup walker[29][30]                                  | Convert scraped HTML        |
+| `mdast-util` family (JS)           | MD→MDAST→MD                 | If you need Node sidecar                                      |                             |
+| `remark-py` (community port)       | In progress                 | MDAST pipelines                                               | Good for complex lint tasks |
+| `mdformat-myst`, `mdformat-gfm`    | Parser plugins for mdformat | Round-trip MyST & GFM tables[31]                              |                             |
 
 ## 6 Putting It All Together: Multi-Step Pipeline Example
 
 Suppose you maintain large documentation that must:
 
 1. Accept MyST flavored Markdown.
-2. Generate an HTML site with `` support.
-3. Auto-lower top-level headings to fit into an existing template.
-4. Run fast in a CI pipeline.
+1. Generate an HTML site with \`\` support.
+1. Auto-lower top-level headings to fit into an existing template.
+1. Run fast in a CI pipeline.
 
 A robust stack:
 
 1. **Parse** with `myst-docutils` (rich role support)[9].
-2. **Transform** the Docutils AST (heading demotion & ID injection as in §3.3).
-3. **HTML render** via Docutils writer, after registering a custom translator that emits `` for the role (see §4.4).
-4. **Format back to Markdown** using `mdformat-myst` during pre-commit to keep repo clean[31].
-5. **Speed-critical tasks** (e.g., TOC extraction for hundreds of files) can instead parse with `markdown-it-pyrs` tokens (20× speed-up)[24] when you do not need full Docutils semantics.
+1. **Transform** the Docutils AST (heading demotion & ID injection as in §3.3).
+1. **HTML render** via Docutils writer, after registering a custom translator that emits \`\` for the role (see §4.4).
+1. **Format back to Markdown** using `mdformat-myst` during pre-commit to keep repo clean[31].
+1. **Speed-critical tasks** (e.g., TOC extraction for hundreds of files) can instead parse with `markdown-it-pyrs` tokens (20× speed-up)[24] when you do not need full Docutils semantics.
 
 ## 7 Tips, Performance & Pitfalls
 

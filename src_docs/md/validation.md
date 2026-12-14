@@ -29,29 +29,29 @@ Each error is a `ValidationError` (a subclass of `Exception`). Its message ends 
 
 ### Entry points
 
-| Call | Result |
-|---|---|
-| `validate_ast(ast, strict=False)` | Returns a list of `ValidationError`; empty if the tree is valid. |
-| `validate_ast_strict(ast)` | Runs strict validation and raises the first error. |
-| `ASTValidator(strict=False).validate(ast)` | Same as `validate_ast`. The errors are also kept in `validator.errors`. |
+| Call                                          | Result                                                                                                        |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `validate_ast(ast, strict=False)`             | Returns a list of `ValidationError`; empty if the tree is valid.                                              |
+| `validate_ast_strict(ast)`                    | Runs strict validation and raises the first error.                                                            |
+| `ASTValidator(strict=False).validate(ast)`    | Same as `validate_ast`. The errors are also kept in `validator.errors`.                                       |
 | `ASTValidator(strict=…).validate_strict(ast)` | Validates and raises the first error, if any. Despite the name, it uses the validator's own `strict` setting. |
 
 ### Rules
 
 The validator visits every node and calls `_validate_<type>` for it.
 
-| Node type | Always checked | Checked only with `strict=True` |
-|---|---|---|
-| `document` | No direct `text`, `emphasis`, `strong` or `inline_code` children | — |
-| `heading` | Level is 1–6; has children or content | — |
-| `list` | Only `list_item` children; ordered `start` is not negative | — |
-| `list_item` | — | Not empty |
-| `link` | `href` is not empty | Has text |
-| `image` | `src` is not empty; has no children | — |
-| `table` | Only `table_row` children; all rows have the same number of cells | — |
-| `table_row` | Only `table_cell` children | — |
-| `blockquote` | — | Not empty |
-| any other type | — | Logs a warning (not an error) |
+| Node type      | Always checked                                                    | Checked only with `strict=True` |
+| -------------- | ----------------------------------------------------------------- | ------------------------------- |
+| `document`     | No direct `text`, `emphasis`, `strong` or `inline_code` children  | —                               |
+| `heading`      | Level is 1–6; has children or content                             | —                               |
+| `list`         | Only `list_item` children; ordered `start` is not negative        | —                               |
+| `list_item`    | —                                                                 | Not empty                       |
+| `link`         | `href` is not empty                                               | Has text                        |
+| `image`        | `src` is not empty; has no children                               | —                               |
+| `table`        | Only `table_row` children; all rows have the same number of cells | —                               |
+| `table_row`    | Only `table_cell` children                                        | —                               |
+| `blockquote`   | —                                                                 | Not empty                       |
+| any other type | —                                                                 | Logs a warning (not an error)   |
 
 Example: a link with an empty target, as parsed from `[x]()`:
 

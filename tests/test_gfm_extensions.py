@@ -22,11 +22,11 @@ class TestStrikethroughExtension:
         parser = ParserRegistry.create("markdown-it", config={"preset": "default"})
         ext_manager = ExtensionManager()
         ext_manager.register(StrikethroughExtension())
-        
+
         text = "This is ~~deleted~~ text."
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
-        
+
         # Check that Strikethrough nodes were created
         strike_nodes = [n for n in ast.walk() if isinstance(n, Strikethrough)]
         assert len(strike_nodes) == 1
@@ -39,12 +39,12 @@ class TestStrikethroughExtension:
         ext_manager = ExtensionManager()
         ext_manager.register(StrikethroughExtension())
         ext_manager.apply_renderer_extensions(renderer, "html")
-        
+
         text = "This is ~~strikethrough~~ text."
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
         html = renderer.render(ast)
-        
+
         assert "<del>strikethrough</del>" in html
 
     def test_strikethrough_markdown_rendering(self):
@@ -54,12 +54,12 @@ class TestStrikethroughExtension:
         ext_manager = ExtensionManager()
         ext_manager.register(StrikethroughExtension())
         ext_manager.apply_renderer_extensions(renderer, "markdown")
-        
+
         text = "Text with ~~strikethrough~~."
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
         md = renderer.render(ast)
-        
+
         assert "~~strikethrough~~" in md
 
     def test_multiple_strikethrough(self):
@@ -67,11 +67,11 @@ class TestStrikethroughExtension:
         parser = ParserRegistry.create("markdown-it", config={"preset": "default"})
         ext_manager = ExtensionManager()
         ext_manager.register(StrikethroughExtension())
-        
+
         text = "~~First~~ and ~~second~~ strikethrough."
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
-        
+
         strike_nodes = [n for n in ast.walk() if isinstance(n, Strikethrough)]
         assert len(strike_nodes) == 2
 
@@ -84,24 +84,24 @@ class TestTaskListExtension:
         parser = ParserRegistry.create("markdown-it", config={"preset": "default"})
         ext_manager = ExtensionManager()
         ext_manager.register(TaskListExtension())
-        
+
         text = """- [ ] Unchecked item
 - [x] Checked item
 - Regular item"""
-        
+
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
-        
+
         # Find list items
         list_items = [n for n in ast.walk() if isinstance(n, ListItem)]
         assert len(list_items) == 3
-        
+
         # Check task attributes
-        assert list_items[0].get_attr('task') is True
-        assert list_items[0].get_attr('checked') is False
-        assert list_items[1].get_attr('task') is True
-        assert list_items[1].get_attr('checked') is True
-        assert list_items[2].get_attr('task') is None
+        assert list_items[0].get_attr("task") is True
+        assert list_items[0].get_attr("checked") is False
+        assert list_items[1].get_attr("task") is True
+        assert list_items[1].get_attr("checked") is True
+        assert list_items[2].get_attr("task") is None
 
     def test_task_list_html_rendering(self):
         """Test HTML rendering of task lists."""
@@ -110,14 +110,14 @@ class TestTaskListExtension:
         ext_manager = ExtensionManager()
         ext_manager.register(TaskListExtension())
         ext_manager.apply_renderer_extensions(renderer, "html")
-        
+
         text = """- [ ] Todo item
 - [x] Done item"""
-        
+
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
         html = renderer.render(ast)
-        
+
         assert '<input type="checkbox" disabled>' in html
         assert '<input type="checkbox" disabled checked>' in html
 
@@ -128,14 +128,14 @@ class TestTaskListExtension:
         ext_manager = ExtensionManager()
         ext_manager.register(TaskListExtension())
         ext_manager.apply_renderer_extensions(renderer, "markdown")
-        
+
         text = """- [ ] Task 1
 - [x] Task 2"""
-        
+
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
         md = renderer.render(ast)
-        
+
         assert "[ ] Task 1" in md
         assert "[x] Task 2" in md
 
@@ -144,16 +144,16 @@ class TestTaskListExtension:
         parser = ParserRegistry.create("markdown-it", config={"preset": "default"})
         ext_manager = ExtensionManager()
         ext_manager.register(TaskListExtension())
-        
+
         text = """- [ ] Parent task
   - [x] Subtask 1
   - [ ] Subtask 2"""
-        
+
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
-        
+
         # Find all task items
-        task_items = [n for n in ast.walk() if isinstance(n, ListItem) and n.get_attr('task')]
+        task_items = [n for n in ast.walk() if isinstance(n, ListItem) and n.get_attr("task")]
         assert len(task_items) == 3
 
 
@@ -168,12 +168,14 @@ class TestGFMBundle:
 
     def test_gfm_combined_features(self):
         """Test multiple GFM features together."""
-        parser = ParserRegistry.create("markdown-it", config={"preset": "default", "enable": ["strikethrough", "table"]})
+        parser = ParserRegistry.create(
+            "markdown-it", config={"preset": "default", "enable": ["strikethrough", "table"]}
+        )
         renderer = HTMLRenderer()
         ext_manager = ExtensionManager()
         ext_manager.register(GFMExtension())
         ext_manager.apply_renderer_extensions(renderer, "html")
-        
+
         text = """# GitHub Flavored Markdown
 
 This has ~~strikethrough~~ text.
@@ -187,11 +189,11 @@ This has ~~strikethrough~~ text.
 |---------|-----------|
 | Tables  | Yes       |
 | Strike  | Yes       |"""
-        
+
         ast = parser.parse(text)
         ast = ext_manager.apply_ast_transformations(ast)
         html = renderer.render(ast)
-        
+
         # Check all features are rendered
         assert "<del>strikethrough</del>" in html
         assert '<input type="checkbox" disabled checked>' in html
@@ -206,16 +208,16 @@ This has ~~strikethrough~~ text.
         ext_manager = ExtensionManager()
         ext_manager.register(GFMExtension())
         ext_manager.apply_renderer_extensions(md_renderer, "markdown")
-        
+
         original = """Text with ~~strikethrough~~.
 
 - [x] Completed task
 - [ ] Pending task"""
-        
+
         ast = parser.parse(original)
         ast = ext_manager.apply_ast_transformations(ast)
         result = md_renderer.render(ast)
-        
+
         assert "~~strikethrough~~" in result
         assert "[x] Completed" in result
         assert "[ ] Pending" in result
